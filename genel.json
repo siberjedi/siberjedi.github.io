@@ -1,0 +1,25 @@
+{
+ "guncellendi": "2026-12-19T08:31+03:00",
+ "chatclash": {
+  "yayin_saat": 45.89,
+  "yayin_saat_7g": 0.0,
+  "tur": 1884
+ },
+ "quizjedi": {
+  "oyuncu": 1686,
+  "oyuncu_30g": 1450,
+  "yeni_oyuncu_28g": 1686,
+  "yayin_saat": 127.45,
+  "yayin_saat_7g": 15.78,
+  "tur": 7046
+ },
+ "toplam_oyuncu": 3471,
+ "toplam_indirme": 24271,
+ "aylik_oyuncu": 2257,
+ "toplam_saat": 755.5,
+ "bolum_toplam": 11838,
+ "saatte_bolum": 20.3,
+ "oyuncu_hiz_saat": 2.5312,
+ "saat_hiz_saat": 0.2092,
+ "oyun_sayisi": 5
+}
