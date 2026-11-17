@@ -1,0 +1,67 @@
+{
+ "oyun": "coredrop",
+ "guncellendi": "2026-12-12T08:30+03:00",
+ "oyuncu_7g": 34,
+ "oyuncu_30g": 92,
+ "toplam_oyuncu": 99,
+ "bolum_tamamlanan_toplam": 0,
+ "bolum_tamamlanan_7g": 0,
+ "ort_sure_sn": 358,
+ "sure_7g_sn": 9092,
+ "yeni_oyuncu_28g": 0,
+ "ulke_sayisi_30g": 23,
+ "ulkeler": [
+  {
+   "kod": "KZ",
+   "oyuncu": 11
+  },
+  {
+   "kod": "AZ",
+   "oyuncu": 10
+  },
+  {
+   "kod": "BR",
+   "oyuncu": 10
+  },
+  {
+   "kod": "IR",
+   "oyuncu": 10
+  },
+  {
+   "kod": "IQ",
+   "oyuncu": 9
+  },
+  {
+   "kod": "AR",
+   "oyuncu": 8
+  },
+  {
+   "kod": "TR",
+   "oyuncu": 7
+  },
+  {
+   "kod": "MX",
+   "oyuncu": 6
+  },
+  {
+   "kod": "DZ",
+   "oyuncu": 3
+  },
+  {
+   "kod": "EG",
+   "oyuncu": 3
+  },
+  {
+   "kod": "IN",
+   "oyuncu": 3
+  },
+  {
+   "kod": "PE",
+   "oyuncu": 2
+  }
+ ],
+ "ulke_sayisi_toplam": 24,
+ "play_indirme_hesap": 410,
+ "toplam_indirme": 78,
+ "toplam_indirme_kaynak": "Play Console 2026-11-19 (78) + Firebase yeni (0)"
+}
