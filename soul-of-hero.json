@@ -1,0 +1,68 @@
+{
+ "oyun": "soul-of-hero",
+ "guncellendi": "2026-12-26T08:30+03:00",
+ "oyuncu_7g": 21,
+ "oyuncu_30g": 249,
+ "toplam_oyuncu": 1328,
+ "bolum_tamamlanan_toplam": 5913,
+ "bolum_tamamlanan_7g": 39,
+ "bolum_etiket": "Oynanan bölüm",
+ "ort_sure_sn": 769,
+ "sure_7g_sn": 8685,
+ "yeni_oyuncu_28g": 8,
+ "ulke_sayisi_30g": 44,
+ "ulkeler": [
+  {
+   "kod": "VN",
+   "oyuncu": 53
+  },
+  {
+   "kod": "BR",
+   "oyuncu": 41
+  },
+  {
+   "kod": "ID",
+   "oyuncu": 29
+  },
+  {
+   "kod": "TR",
+   "oyuncu": 19
+  },
+  {
+   "kod": "EG",
+   "oyuncu": 9
+  },
+  {
+   "kod": "AR",
+   "oyuncu": 8
+  },
+  {
+   "kod": "IT",
+   "oyuncu": 8
+  },
+  {
+   "kod": "AZ",
+   "oyuncu": 6
+  },
+  {
+   "kod": "MX",
+   "oyuncu": 6
+  },
+  {
+   "kod": "PE",
+   "oyuncu": 6
+  },
+  {
+   "kod": "CO",
+   "oyuncu": 5
+  },
+  {
+   "kod": "KZ",
+   "oyuncu": 5
+  }
+ ],
+ "ulke_sayisi_toplam": 107,
+ "play_indirme_hesap": 18421,
+ "toplam_indirme": 18417,
+ "toplam_indirme_kaynak": "Play Console 2026-11-17 (18400) + Firebase yeni (17)"
+}
