@@ -1,0 +1,67 @@
+{
+ "oyun": "chainquake",
+ "guncellendi": "2026-12-06T08:30+03:00",
+ "oyuncu_7g": 168,
+ "oyuncu_30g": 457,
+ "toplam_oyuncu": 1942,
+ "bolum_tamamlanan_toplam": 5633,
+ "bolum_tamamlanan_7g": 408,
+ "ort_sure_sn": 500,
+ "sure_7g_sn": 67496,
+ "yeni_oyuncu_28g": 95,
+ "ulke_sayisi_30g": 74,
+ "ulkeler": [
+  {
+   "kod": "ID",
+   "oyuncu": 80
+  },
+  {
+   "kod": "AR",
+   "oyuncu": 33
+  },
+  {
+   "kod": "BR",
+   "oyuncu": 28
+  },
+  {
+   "kod": "KZ",
+   "oyuncu": 23
+  },
+  {
+   "kod": "CO",
+   "oyuncu": 22
+  },
+  {
+   "kod": "IN",
+   "oyuncu": 22
+  },
+  {
+   "kod": "MX",
+   "oyuncu": 21
+  },
+  {
+   "kod": "DZ",
+   "oyuncu": 19
+  },
+  {
+   "kod": "EG",
+   "oyuncu": 17
+  },
+  {
+   "kod": "TR",
+   "oyuncu": 13
+  },
+  {
+   "kod": "AZ",
+   "oyuncu": 12
+  },
+  {
+   "kod": "SD",
+   "oyuncu": 12
+  }
+ ],
+ "ulke_sayisi_toplam": 119,
+ "play_indirme_hesap": 2578,
+ "toplam_indirme": 2230,
+ "toplam_indirme_kaynak": "Play Console 2026-11-17 (2200) + Firebase yeni (30)"
+}

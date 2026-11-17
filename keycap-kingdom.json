@@ -1,0 +1,51 @@
+{
+ "oyun": "keycap-kingdom",
+ "guncellendi": "2026-12-06T08:30+03:00",
+ "oyuncu_7g": 6,
+ "oyuncu_30g": 17,
+ "toplam_oyuncu": 28,
+ "bolum_tamamlanan_toplam": 0,
+ "bolum_tamamlanan_7g": 0,
+ "ort_sure_sn": 247,
+ "sure_7g_sn": 2539,
+ "yeni_oyuncu_28g": 0,
+ "ulke_sayisi_30g": 8,
+ "ulkeler": [
+  {
+   "kod": "KR",
+   "oyuncu": 8
+  },
+  {
+   "kod": "BD",
+   "oyuncu": 2
+  },
+  {
+   "kod": "US",
+   "oyuncu": 2
+  },
+  {
+   "kod": "DZ",
+   "oyuncu": 1
+  },
+  {
+   "kod": "ID",
+   "oyuncu": 1
+  },
+  {
+   "kod": "MY",
+   "oyuncu": 1
+  },
+  {
+   "kod": "RU",
+   "oyuncu": 1
+  },
+  {
+   "kod": "VN",
+   "oyuncu": 1
+  }
+ ],
+ "ulke_sayisi_toplam": 11,
+ "play_indirme_hesap": 397,
+ "toplam_indirme": 383,
+ "toplam_indirme_kaynak": "Play Console 2026-11-17 (383) + Firebase yeni (0)"
+}
