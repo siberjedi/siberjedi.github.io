@@ -3,10 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>QuizJedi CANLI · Her akşam 19:00 sohbetten bilgi yarışması</title>
-<meta name="description" content="YouTube'da her akşam 19:00'da canlı bilgi yarışması. Cevabını sohbete yaz, puan topla. Günlük, haftalık ve aylık sıralama.">
+<title>QuizJedi CANLI · Her akşam canlı bilgi yarışması (Hafta içi 19:00, hafta sonu 18:00)</title>
+<meta name="description" content="YouTube'da her akşam canlı bilgi yarışması: Pzt–Perş 19:00, Cuma–Paz 18:00. Cevabını sohbete yaz, puan topla. Günlük, haftalık ve aylık sıralama.">
 <meta property="og:title" content="QuizJedi CANLI · Sohbete yaz, kazan!">
-<meta property="og:description" content="Her akşam 19:00'da YouTube'da canlı bilgi yarışması. Sayı, kelime, bayrak, emoji ve boss savaşı turları.">
+<meta property="og:description" content="Her akşam YouTube'da canlı bilgi yarışması (Pzt–Perş 19:00, Cuma–Paz 18:00). Sayı, kelime, bayrak, emoji ve boss savaşı turları.">
 <meta property="og:image" content="https://siberjedi.com/img/icon-siberjedi.png">
 <meta name="theme-color" content="#101014">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -310,17 +310,17 @@
   <section class="hero">
     <div class="hero-copy">
       <div class="eyebrow">
-        <span class="tag-live"><span class="live-dot"></span>HER AKŞAM 19:00</span>
+        <span class="tag-live"><span class="live-dot"></span>PZT–PERŞ 19:00 · CUMA–PAZ 18:00</span>
         <span class="tag-title">CANLI BİLGİ YARIŞMASI</span>
       </div>
       <h1>Sohbete yaz,<br><span class="g">bilgini kanıtla!</span></h1>
-      <p class="sub">Her akşam <b>19:00–23:00</b> arası YouTube'da canlı bilgi yarışması. Kayıt yok: cevabını sohbete yaz, en hızlı ya da en yakın olan kazanır. Kalabalık oldukça yayın uzar!</p>
+      <p class="sub">Her akşam (Pzt–Perş <b>19:00</b>, Cuma–Paz <b>18:00</b>'den <b>23:00</b>'e kadar) YouTube'da canlı bilgi yarışması. Kayıt yok: cevabını sohbete yaz, en hızlı ya da en yakın olan kazanır. Kalabalık oldukça yayın uzar!</p>
     </div>
 
     <aside class="schedule" aria-label="Yayın programı">
       <div class="schedule-top"><span class="live-dot"></span><span id="sayim-etiket">CANLI YAYINA KALAN</span></div>
       <div class="schedule-clock" id="sayim" aria-live="off">19:00</div>
-      <div class="schedule-cap">HER AKŞAM 19:00–23:00 · YOUTUBE</div>
+      <div class="schedule-cap">PZT–PERŞ 19:00 · CUMA–PAZ 18:00 · YOUTUBE</div>
       <div class="schedule-chips">
         <span>Sayı</span><span>Kelime</span><span>Bayrak</span><span>Emoji</span><span>Boss</span>
       </div>
@@ -333,9 +333,9 @@
       <div class="player-frame">
         <div class="player">
           <a class="afis" id="afis" href="https://www.youtube.com/@QuizJedi/live" target="_blank" rel="noopener"
-             aria-label="QuizJedi canlı yayını her akşam 19:00'da YouTube'da">
-            <img src="img/quizjedi-afis.jpg" alt="QuizJedi canlı bilgi yarışması her akşam 19:00" loading="lazy">
-            <span class="afis-not">Yayın şu an kapalı · Her akşam 19:00–23:00</span>
+             aria-label="QuizJedi canlı yayını her akşam YouTube'da (Pzt–Perş 19:00, Cuma–Paz 18:00)">
+            <img src="img/quizjedi-afis.jpg" alt="QuizJedi canlı bilgi yarışması her akşam" loading="lazy">
+            <span class="afis-not">Yayın şu an kapalı · Pzt–Perş 19:00 · Cuma–Paz 18:00</span>
           </a>
           <iframe id="yt" title="QuizJedi canlı yayın" loading="lazy" hidden
             data-src="https://www.youtube.com/embed/live_stream?channel=UCiPvPf31_XbSrtTaEIoqoMg&amp;autoplay=0"
@@ -471,7 +471,7 @@
         (top ? '<span aria-hidden="true">' + ['🥇', '🥈', '🥉'][i] + '</span><span class="rk-sr">' + (i + 1) + '. sıra</span>' : (i + 1)) +
         '</span><a class="nm oyuncu-link" href="' + esc(profilUrl(r.user)) + '">' + esc(ad(r.user)) +
         '<span class="wn">' + fmt(r.wins) + ' kazanılan tur</span></a><span class="pt">' + fmt(r.points) + '</span></li>';
-    }).join('') : '<li class="bos">Bu dönemde henüz puan yok. İlk sen ol: her akşam 19:00!</li>';
+    }).join('') : '<li class="bos">Bu dönemde henüz puan yok. İlk sen ol: bu akşamki yayında!</li>';
     var t = data.totals || {};
     $('t-oyuncu').textContent = fmtKisa(t.players); $('t-oyuncu').title = fmt(t.players) + ' oyuncu';
     $('t-tur').textContent = fmtKisa(t.rounds); $('t-tur').title = fmt(t.rounds) + ' tur';
@@ -618,7 +618,7 @@
   var saatFmt = null;
   try {
     saatFmt = new Intl.DateTimeFormat('en-GB', { timeZone:'Europe/Istanbul', hourCycle:'h23',
-      hour:'2-digit', minute:'2-digit', second:'2-digit' });
+      hour:'2-digit', minute:'2-digit', second:'2-digit', weekday:'short' });
   } catch (e) { saatFmt = null; }
   function sayimCiz(){
     var el = $('sayim'), et = $('sayim-etiket'); if (!el) return;
@@ -642,14 +642,17 @@
         var h = o.hour === 24 ? 0 : o.hour;
         if (isNaN(h) || isNaN(o.minute) || isNaN(o.second)) throw new Error('parse');
         var simdi = h * 3600 + o.minute * 60 + o.second;
-        fark = 19 * 3600 - simdi; if (fark < 0) fark += 86400;
+        // sahip 12.2026: Pzt-Pers 19:00, Cuma-Paz 18:00
+        var gun = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].indexOf(saatFmt.formatToParts(new Date()).filter(function(x){return x.type==='weekday';})[0].value);
+        var basS = function(g){ return (g === 5 || g === 6 || g === 0) ? 18 : 19; };
+        fark = basS(gun) * 3600 - simdi; if (fark < 0) fark = 86400 - simdi + basS((gun + 1) % 7) * 3600;
       }
       fark = Math.max(0, Math.ceil(fark));
       var hh = Math.floor(fark / 3600), mm = Math.floor((fark % 3600) / 60), ss = fark % 60;
       el.innerHTML = '<span>' + p(hh) + '</span><span class="clock-c">:</span><span>' + p(mm) +
         '</span><span class="clock-c">:</span><span>' + p(ss) + '</span>';
     } catch (err) {
-      el.textContent = '19:00';
+      el.textContent = '19:00 / 18:00';
       if (et) et.textContent = 'CANLI YAYINA KALAN';
     }
   }
