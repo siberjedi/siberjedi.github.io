@@ -183,6 +183,7 @@ const API = 'https://api.siberjedi.com', API_YEDEK = 'https://sj-siralama.siberj
     .tabs .tab{flex:1 1 auto; justify-content:center}
   }
   @media(max-width:360px){
+    .game-tabs .tab{font-size:13px; padding:10px 8px; flex:1 1 calc(50% - 6px)}
     .card{padding:10px}
     table.board th, table.board td{padding:8px 6px}
     table.board th.c-sira, table.board td.c-sira{width:42px}
@@ -220,12 +221,16 @@ const API = 'https://api.siberjedi.com', API_YEDEK = 'https://sj-siralama.siberj
 
     <div class="tabs game-tabs" id="oyunSekmeler" role="tablist" aria-label="Oyunlar">
       <button type="button" class="tab on" id="tab-chainquake" role="tab" aria-selected="true" aria-controls="chainquakePanel" data-game="chainquake">Chainquake</button>
+      <button type="button" class="tab" id="tab-coredrop" role="tab" aria-selected="false" aria-controls="chainquakePanel" data-game="coredrop">CoreDrop</button>
+      <button type="button" class="tab" id="tab-keycap" role="tab" aria-selected="false" aria-controls="chainquakePanel" data-game="keycap">Keycap Kingdom</button>
+      <button type="button" class="tab" id="tab-soulofhero" role="tab" aria-selected="false" aria-controls="chainquakePanel" data-game="soulofhero">Soul Of Hero</button>
+      <button type="button" class="tab" id="tab-daki" role="tab" aria-selected="false" aria-controls="chainquakePanel" data-game="daki">Daki Uzayda</button>
       <a class="tab" id="tab-quizjedi" role="tab" aria-selected="false" href="quizjedi.html" data-game="quizjedi">QuizJedi</a>
       <a class="tab" id="tab-arena" role="tab" aria-selected="false" href="arena.html" data-game="arena">Chat Clash</a>
     </div>
 
     <section id="chainquakePanel" role="tabpanel" aria-labelledby="tab-chainquake">
-      <h2 class="game-title">Chainquake</h2>
+      <h2 class="game-title" id="oyunBaslik">Chainquake</h2>
 
       <div class="card">
         <div class="board-head">
@@ -278,7 +283,7 @@ const API = 'https://api.siberjedi.com', API_YEDEK = 'https://sj-siralama.siberj
       </div>
 
       <div class="card aciklama" style="margin-top:16px">
-        <p id="aciklamaMetin">Puan, dönemin en iyi 10 bölümünün toplamıdır. Gün 00:00’de (Türkiye saatiyle), hafta Pazartesi, ayın 1’inde sıfırlanır. Sıralamaya katılım isteğe bağlıdır; oyundan ayrılınca kaydınız silinir.</p>
+        <p id="aciklamaMetin">Puan, dönemin en iyi 10 bölümünün toplamıdır. Gün 00:00’de (Türkiye saatiyle), hafta Pazartesi, ayın 1’inde sıfırlanır. Sıralamaya katılım isteğe bağlıdır; sıralamadan ayrılınca kaydınız silinir.</p>
         <a class="play-btn" id="playBtn" href="https://play.google.com/store/apps/details?id=com.siberjedi.chainquake&amp;referrer=utm_source%3Dsite%26utm_medium%3Dsiralama" target="_blank" rel="noopener">▶ Play’de indir</a>
       </div>
     </section>
@@ -289,8 +294,81 @@ const API = 'https://api.siberjedi.com', API_YEDEK = 'https://sj-siralama.siberj
 
 <script>
 (function(){
-  var PLAY_URL = 'https://play.google.com/store/apps/details?id=com.siberjedi.chainquake&referrer=utm_source%3Dsite%26utm_medium%3Dsiralama';
+  var OYUNLAR = {
+    chainquake: {
+      name: { tr: 'Chainquake', en: 'Chainquake' },
+      paket: 'com.siberjedi.chainquake',
+      chainTab: { tr: 'En Uzun Zincir', en: 'Longest Chain' },
+      scoreUnit: { tr: 'puan', en: 'points' },
+      chainUnit: { tr: 'canavar', en: 'monsters' },
+      explain: {
+        tr: 'Puan, dönemin en iyi 10 bölümünün toplamıdır. Gün 00:00’de (Türkiye saatiyle), hafta Pazartesi, ayın 1’inde sıfırlanır. Sıralamaya katılım isteğe bağlıdır; sıralamadan ayrılınca kaydınız silinir.',
+        en: 'Score is the total of the best 10 levels of the period. The day resets at 00:00 (Turkey time), the week on Monday, and the month on the 1st. Joining the ranking is optional; leaving deletes your record.'
+      },
+      emptyChain: { tr: 'İlk zinciri sen kur', en: 'Make the first chain' }
+    },
+    coredrop: {
+      name: { tr: 'CoreDrop', en: 'CoreDrop' },
+      paket: 'com.siberjedi.coredrop',
+      chainTab: { tr: 'En İyi Kombo', en: 'Best Combo' },
+      scoreUnit: { tr: 'm', en: 'm' },
+      chainUnit: { tr: 'kombo', en: 'combo' },
+      explain: {
+        tr: 'Puan, tek koşuda alınan en uzun mesafedir. Gün 00:00’de (Türkiye saatiyle), hafta Pazartesi, ayın 1’inde sıfırlanır; En İyi Kombo tablosu haftalıktır. Sıralamaya katılım isteğe bağlıdır; sıralamadan ayrılınca kaydınız silinir.',
+        en: 'Score is the longest distance covered in a single run. The day resets at 00:00 (Turkey time), the week on Monday, and the month on the 1st; the Best Combo board is weekly. Joining the ranking is optional; leaving deletes your record.'
+      },
+      emptyChain: { tr: 'İlk kombonu sen yakala', en: 'Land the first combo' }
+    },
+    keycap: {
+      name: { tr: 'Keycap Kingdom', en: 'Keycap Kingdom' },
+      paket: 'com.SiberJedi.KeycapKingdom',
+      chainTab: { tr: 'Birleştirme', en: 'Merges' },
+      scoreUnit: { tr: 'dokunuş', en: 'taps' },
+      chainUnit: { tr: 'birleştirme', en: 'merges' },
+      explain: {
+        tr: 'Puan, dönemdeki toplam dokunuş sayısıdır. Gün 00:00’de (Türkiye saatiyle), hafta Pazartesi, ayın 1’inde sıfırlanır; Birleştirme tablosu haftalıktır. Sıralamaya katılım isteğe bağlıdır; sıralamadan ayrılınca kaydınız silinir.',
+        en: 'Score is the total number of taps in the period. The day resets at 00:00 (Turkey time), the week on Monday, and the month on the 1st; the Merges board is weekly. Joining the ranking is optional; leaving deletes your record.'
+      },
+      emptyChain: { tr: 'İlk birleştirmeyi sen yap', en: 'Make the first merge' }
+    },
+    soulofhero: {
+      name: { tr: 'Soul Of Hero', en: 'Soul Of Hero' },
+      paket: 'com.AlpiGames.SoulOfHero',
+      chainTab: { tr: 'En Yüksek Bölüm', en: 'Highest Stage' },
+      scoreUnit: { tr: 'canavar', en: 'monsters' },
+      chainUnit: { tr: 'bölüm', en: 'stage' },
+      explain: {
+        tr: 'Puan, dönemde yenilen canavar sayısıdır. Gün 00:00’de (Türkiye saatiyle), hafta Pazartesi, ayın 1’inde sıfırlanır; En Yüksek Bölüm tablosu haftalıktır. Sıralamaya katılım isteğe bağlıdır; sıralamadan ayrılınca kaydınız silinir.',
+        en: 'Score is the number of monsters defeated in the period. The day resets at 00:00 (Turkey time), the week on Monday, and the month on the 1st; the Highest Stage board is weekly. Joining the ranking is optional; leaving deletes your record.'
+      },
+      emptyChain: { tr: 'İlk bölüme sen ulaş', en: 'Reach the first stage' }
+    },
+    daki: {
+      name: { tr: 'Daki Uzayda', en: 'Daki In Space' },
+      paket: 'com.AlpiGames.DakiUzayda',
+      chainTab: { tr: 'En İyi Drift', en: 'Best Drift' },
+      scoreUnit: { tr: 'altın', en: 'gold' },
+      chainUnit: { tr: 'puan', en: 'points' },
+      explain: {
+        tr: 'Puan, dönemde kazanılan altındır. Gün 00:00’de (Türkiye saatiyle), hafta Pazartesi, ayın 1’inde sıfırlanır; En İyi Drift tablosu haftalıktır. Sıralamaya katılım isteğe bağlıdır; sıralamadan ayrılınca kaydınız silinir.',
+        en: 'Score is the gold earned in the period. The day resets at 00:00 (Turkey time), the week on Monday, and the month on the 1st; the Best Drift board is weekly. Joining the ranking is optional; leaving deletes your record.'
+      },
+      emptyChain: { tr: 'İlk driftini sen yap', en: 'Make the first drift' }
+    }
+  };
+  var oyun = 'chainquake';
+  function oyunCfg(){ return OYUNLAR[oyun] || OYUNLAR.chainquake; }
+  function oyunAdi(){ var c = oyunCfg(); return c.name[lang] || c.name.tr; }
+  function playUrl(){ return 'https://play.google.com/store/apps/details?id=' + oyunCfg().paket + '&referrer=utm_source%3Dsite%26utm_medium%3Dsiralama'; }
+  function urlGuncelle(){
+    params.set('oyun', oyun);
+    if (params.has('lang')) params.set('lang', lang);
+    var qs = params.toString();
+    var hedef = window.location.pathname + (qs ? '?' + qs : '') + '#' + board;
+    try { window.history.replaceState(null, '', hedef); } catch (e) { try { window.location.hash = board; } catch (e2) {} }
+  }
   var params = new URLSearchParams(window.location.search);
+  if (OYUNLAR[params.get('oyun')]) oyun = params.get('oyun');
   var isLocal = (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1');
   var isSample = isLocal && params.get('ornek') === '1';
   var apiUrl = API;
@@ -301,9 +379,6 @@ const API = 'https://api.siberjedi.com', API_YEDEK = 'https://sj-siralama.siberj
 
   var T = {
     tr: {
-      title: 'Sıralama · SiberJedi',
-      ogTitle: 'Chainquake Sıralama · SiberJedi',
-      ogDesc: 'Chainquake liderlik tablosu: bugün, bu hafta, bu ay, en uzun zincir ve tüm zamanlar.',
       home: '← Ana Sayfa',
       sampleTitle: 'ÖRNEK VERİ',
       sampleSub: 'Bu sıralama gerçek veri değildir; yalnızca sayfanın görünümünü gösterir.',
@@ -317,42 +392,32 @@ const API = 'https://api.siberjedi.com', API_YEDEK = 'https://sj-siralama.siberj
       tabDaily: 'Bugün',
       tabWeekly: 'Bu Hafta',
       tabMonthly: 'Bu Ay',
-      tabChain: 'En Uzun Zincir',
       tabAll: 'Tüm Zamanlar',
       boardType: 'Sıralama türü',
       topThree: 'İlk üç',
       searchLabel: 'Takma ad ara',
       searchPlaceholder: '🔍 Takma adını yaz…',
       searchHint: 'Arama yalnızca yüklenen ilk 50 oyuncuyu kapsar.',
-      boardTable: 'Chainquake sıralaması',
       rank: 'Sıra',
       nick: 'Takma Ad',
       level: 'Seviye',
-      score: 'Puan',
-      monsters: 'canavar',
-      points: 'puan',
       totalPlayers: 'Toplam oyuncu:',
       updated: 'Güncellendi:',
-      explain: 'Puan, dönemin en iyi 10 bölümünün toplamıdır. Gün 00:00’de (Türkiye saatiyle), hafta Pazartesi, ayın 1’inde sıfırlanır. Sıralamaya katılım isteğe bağlıdır; oyundan ayrılınca kaydınız silinir.',
       playBtn: '▶ Play’de indir',
       footer: 'SiberJedi oyunları',
       privacy: 'Gizlilik Politikası',
       loading: 'Sıralama yükleniyor…',
       notFound: 'Aradığınız takma ad yüklü listede bulunamadı.',
       noResult: 'Sonuç bulunamadı.',
-      emptyNote: '· Sıralama Chainquake 1.1 sürümüyle geliyor; oyunu güncel tut.',
+      emptyNote: '· Sıralama oyunun yeni sürümüyle geliyor; oyunu güncel tut.',
       empty: {
         daily: 'Bugünün ilk puanını sen al',
         weekly: 'Bu haftanın ilk puanını sen al',
         monthly: 'Bu ayın ilk puanını sen al',
-        chain: 'İlk zinciri sen kur',
         all: 'Tüm zamanların ilk puanını sen al'
       }
     },
     en: {
-      title: 'Leaderboard · SiberJedi',
-      ogTitle: 'Chainquake Leaderboard · SiberJedi',
-      ogDesc: 'Chainquake leaderboard: today, this week, this month, longest chain and all time.',
       home: '← Home',
       sampleTitle: 'SAMPLE DATA',
       sampleSub: 'This leaderboard is not real data; it only shows how the page looks.',
@@ -366,35 +431,28 @@ const API = 'https://api.siberjedi.com', API_YEDEK = 'https://sj-siralama.siberj
       tabDaily: 'Today',
       tabWeekly: 'This Week',
       tabMonthly: 'This Month',
-      tabChain: 'Longest Chain',
       tabAll: 'All Time',
       boardType: 'Board type',
       topThree: 'Top three',
       searchLabel: 'Search nickname',
       searchPlaceholder: '🔍 Type your nickname…',
       searchHint: 'Search only covers the loaded top 50 players.',
-      boardTable: 'Chainquake leaderboard',
       rank: 'Rank',
       nick: 'Nickname',
       level: 'Level',
-      score: 'Score',
-      monsters: 'monsters',
-      points: 'points',
       totalPlayers: 'Total players:',
       updated: 'Updated:',
-      explain: 'Score is the total of the best 10 levels of the period. The day resets at 00:00 (Turkey time), the week on Monday, and the month on the 1st. Joining the ranking is optional; leaving deletes your record.',
       playBtn: '▶ Get it on Play',
       footer: 'SiberJedi games',
       privacy: 'Privacy Policy',
       loading: 'Loading leaderboard…',
       notFound: 'That nickname was not found in the loaded list.',
       noResult: 'No results found.',
-      emptyNote: '· The ranking arrives with Chainquake 1.1; keep the game updated.',
+      emptyNote: '· The leaderboard arrives with the game\'s latest update; keep it updated.',
       empty: {
         daily: 'Be the first to score today',
         weekly: 'Be the first to score this week',
         monthly: 'Be the first to score this month',
-        chain: 'Make the first chain',
         all: 'Be the first to score all time'
       }
     }
@@ -425,6 +483,7 @@ const API = 'https://api.siberjedi.com', API_YEDEK = 'https://sj-siralama.siberj
   var endsAt = 0;
   var benAd = (params.get('ad') || '').trim();
   var scrollBoard = null;
+  var istekNo = 0;
 
   function pazartesiTR(){
     var simdi = new Date(Date.now() + 3 * 3600 * 1000);
@@ -469,7 +528,7 @@ const API = 'https://api.siberjedi.com', API_YEDEK = 'https://sj-siralama.siberj
       if (score < 1) score = 1;
       top.push({ rank: i + 1, nick: ORNEK_ADLAR[i], level: 50 - Math.floor(i / 3), score: score });
     }
-    return { game: 'chainquake', board: b, endsAt: bitisOrnek(b), total: toplamlar[b] || 0, top: top };
+    return { game: oyun, board: b, endsAt: bitisOrnek(b), total: toplamlar[b] || 0, top: top };
   }
 
   function temizle(el){
@@ -491,7 +550,7 @@ const API = 'https://api.siberjedi.com', API_YEDEK = 'https://sj-siralama.siberj
     var el = $('podium');
     temizle(el);
     if (!top || !top.length) return;
-    var birim = (board === 'chain') ? D.monsters : D.points;
+    var birim = (board === 'chain') ? oyunCfg().chainUnit[lang] : oyunCfg().scoreUnit[lang];
     top.slice(0, 3).forEach(function(r, i){
       var card = document.createElement('div');
       card.className = 'pcard p' + (i + 1) + (benMi(r) ? ' ben' : '');
@@ -545,11 +604,11 @@ const API = 'https://api.siberjedi.com', API_YEDEK = 'https://sj-siralama.siberj
       if (q){
         tdBos.textContent = D.noResult;
       } else {
-        tdBos.textContent = (D.empty[board] || D.empty.daily) + ' ' + D.emptyNote;
+        tdBos.textContent = ((board === 'chain' ? oyunCfg().emptyChain[lang] : D.empty[board]) || D.empty.daily) + ' ' + D.emptyNote;
         tdBos.appendChild(document.createElement('br'));
         var bosBtn = document.createElement('a');
         bosBtn.className = 'play-btn bos-play';
-        bosBtn.href = PLAY_URL;
+        bosBtn.href = playUrl();
         bosBtn.target = '_blank';
         bosBtn.rel = 'noopener';
         bosBtn.textContent = D.playBtn;
@@ -576,8 +635,8 @@ const API = 'https://api.siberjedi.com', API_YEDEK = 'https://sj-siralama.siberj
       if (ben) benSatir = tr;
       bodyEl.appendChild(tr);
     });
-    if (benSatir && scrollBoard !== board){
-      scrollBoard = board;
+    if (benSatir && scrollBoard !== (oyun + '|' + board)){
+      scrollBoard = oyun + '|' + board;
       try { benSatir.scrollIntoView({ block: 'nearest' }); } catch (e) {}
     }
   }
@@ -602,7 +661,7 @@ const API = 'https://api.siberjedi.com', API_YEDEK = 'https://sj-siralama.siberj
   function ciz(data){
     currentData = data;
     endsAt = (board === 'all') ? 0 : Number(data.endsAt || 0);
-    $('thPuan').textContent = (board === 'chain') ? D.monsters : D.score;
+    $('thPuan').textContent = (board === 'chain') ? oyunCfg().chainUnit[lang] : oyunCfg().scoreUnit[lang];
     podiumCiz(data.top || []);
     tabloCiz(data.top || []);
     $('toplamOyuncu').textContent = fmt(data.total);
@@ -625,24 +684,28 @@ const API = 'https://api.siberjedi.com', API_YEDEK = 'https://sj-siralama.siberj
   }
 
   function yukle(b){
+    var benimIstek = ++istekNo;
+    var istenenOyun = oyun;
     $('hata').classList.remove('on');
     if (isSample){
-      ciz(ornekVeri(b));
+      if (benimIstek === istekNo && b === board && istenenOyun === oyun) ciz(ornekVeri(b));
       return Promise.resolve();
     }
     yukleniyor();
-    var yol = '/v1/board?game=chainquake&board=' + b + '&limit=50';
+    var yol = '/v1/board?game=' + encodeURIComponent(istenenOyun) + '&board=' + encodeURIComponent(b) + '&limit=50';
+    function gecerli(){ return benimIstek === istekNo && b === board && istenenOyun === oyun; }
     return fetch(apiUrl + yol, { cache: 'no-store' })
-      .catch(function(){ if (apiUrl !== API) throw new Error('ag'); return fetch(API_YEDEK + yol, { cache: 'no-store' }); })
+      .catch(function(){ if (!gecerli()) throw new Error('eski'); if (apiUrl !== API) throw new Error('ag'); return fetch(API_YEDEK + yol, { cache: 'no-store' }); })
       .then(function(r){
+        if (!gecerli()) throw new Error('eski');
         if (!r.ok) throw new Error('HTTP ' + r.status);
         return r.json();
       })
       .then(function(d){
-        if (b === board) ciz(d);
+        if (gecerli()) ciz(d);
       })
       .catch(function(){
-        if (b !== board) return;
+        if (!gecerli()) return;
         $('hata').classList.add('on');
         if (!currentData){
           temizle($('board'));
@@ -657,18 +720,43 @@ const API = 'https://api.siberjedi.com', API_YEDEK = 'https://sj-siralama.siberj
       });
   }
 
+  function oyunSekmeleriGuncelle(){
+    var tabs = $('oyunSekmeler').querySelectorAll('[role="tab"]');
+    Array.prototype.forEach.call(tabs, function(t){
+      var g = t.getAttribute('data-game');
+      var aktif = !!OYUNLAR[g] && g === oyun;
+      t.classList.toggle('on', aktif);
+      t.setAttribute('aria-selected', aktif ? 'true' : 'false');
+      if (aktif) $('chainquakePanel').setAttribute('aria-labelledby', t.id);
+    });
+  }
   function uygula(){
     document.documentElement.lang = lang;
-    document.title = D.title;
+    var cfg = oyunCfg();
+    var ad = oyunAdi();
+    var zincirEtiket = cfg.chainTab[lang] || '';
+    var zincirKucuk = zincirEtiket ? (zincirEtiket.charAt(0).toLocaleLowerCase(locale()) + zincirEtiket.slice(1)) : zincirEtiket;
+    document.title = (lang === 'tr') ? (ad + ' Sıralama · SiberJedi') : (ad + ' Leaderboard · SiberJedi');
     var ogT = document.querySelector('meta[property="og:title"]');
-    if (ogT) ogT.setAttribute('content', D.ogTitle);
+    if (ogT) ogT.setAttribute('content', document.title);
+    var ogDescMetin = (lang === 'tr')
+      ? (ad + ' liderlik tablosu: bugün, bu hafta, bu ay, ' + zincirKucuk + ' ve tüm zamanlar.')
+      : (ad + ' leaderboard: today, this week, this month, ' + zincirKucuk + ' and all time.');
     var ogD = document.querySelector('meta[property="og:description"]');
-    if (ogD) ogD.setAttribute('content', D.ogDesc);
+    if (ogD) ogD.setAttribute('content', ogDescMetin);
+    var metaD = document.querySelector('meta[name="description"]');
+    if (metaD) metaD.setAttribute('content', ogDescMetin);
     $('homeLink').textContent = D.home;
     $('ornekBaslik').textContent = D.sampleTitle;
     $('ornekAlt').textContent = D.sampleSub;
     $('h1Metin').textContent = D.h1;
     $('oyunSekmeler').setAttribute('aria-label', D.games);
+    $('oyunBaslik').textContent = ad;
+    ['chainquake', 'coredrop', 'keycap', 'soulofhero', 'daki'].forEach(function(g){
+      var t = $('tab-' + g);
+      if (t) t.textContent = OYUNLAR[g].name[lang] || OYUNLAR[g].name.tr;
+    });
+    oyunSekmeleriGuncelle();
     $('boardBaslik').textContent = D.boardTitle;
     $('sayacEtiket').textContent = D.resetsIn;
     $('hataMetin').textContent = D.loadError;
@@ -676,7 +764,7 @@ const API = 'https://api.siberjedi.com', API_YEDEK = 'https://sj-siralama.siberj
     $('tab-daily').textContent = D.tabDaily;
     $('tab-weekly').textContent = D.tabWeekly;
     $('tab-monthly').textContent = D.tabMonthly;
-    $('tab-chain').textContent = D.tabChain;
+    $('tab-chain').textContent = cfg.chainTab[lang];
     $('tab-all').textContent = D.tabAll;
     $('boardSekmeler').setAttribute('aria-label', D.boardType);
     $('podium').setAttribute('aria-label', D.topThree);
@@ -684,15 +772,15 @@ const API = 'https://api.siberjedi.com', API_YEDEK = 'https://sj-siralama.siberj
     $('araForm').setAttribute('aria-label', D.searchLabel);
     $('araInput').placeholder = D.searchPlaceholder;
     $('araIpucu').textContent = D.searchHint;
-    $('boardTable').setAttribute('aria-label', D.boardTable);
+    $('boardTable').setAttribute('aria-label', (lang === 'tr') ? (ad + ' sıralaması') : (ad + ' leaderboard'));
     $('thSira').textContent = D.rank;
     $('thNick').textContent = D.nick;
     $('thSeviye').textContent = D.level;
-    $('thPuan').textContent = (board === 'chain') ? D.monsters : D.score;
+    $('thPuan').textContent = (board === 'chain') ? cfg.chainUnit[lang] : cfg.scoreUnit[lang];
     $('toplamEtiket').textContent = D.totalPlayers;
-    $('aciklamaMetin').textContent = D.explain;
+    $('aciklamaMetin').textContent = cfg.explain[lang];
     var pb = $('playBtn');
-    pb.href = PLAY_URL;
+    pb.href = playUrl();
     pb.textContent = D.playBtn;
     $('footerMetin').textContent = D.footer;
     $('footerLink').textContent = D.privacy;
@@ -711,6 +799,7 @@ const API = 'https://api.siberjedi.com', API_YEDEK = 'https://sj-siralama.siberj
       try { window.localStorage.setItem('siralama-lang', lang); } catch (e) {}
     }
     uygula();
+    urlGuncelle();
     if (currentData) ciz(currentData);
   }
   $('langTr').addEventListener('click', function(){ setLang('tr', true); });
@@ -725,7 +814,7 @@ const API = 'https://api.siberjedi.com', API_YEDEK = 'https://sj-siralama.siberj
       if (on) $('boardPanel').setAttribute('aria-labelledby', t.id);
     });
     board = secilen.getAttribute('data-board');
-    try { window.history.replaceState(null, '', '#' + board); } catch (e) { window.location.hash = board; }
+    urlGuncelle();
     if (odakla) secilen.focus();
     yukle(board);
   }
@@ -759,21 +848,32 @@ const API = 'https://api.siberjedi.com', API_YEDEK = 'https://sj-siralama.siberj
     if (BOARDS.indexOf(hb) !== -1 && hb !== board) sekmeByBoard(hb, false);
   });
 
+  function oyunSecId(yeniOyun, odakla){
+    if (!OYUNLAR[yeniOyun]) return;
+    oyun = yeniOyun;
+    $('araInput').value = '';
+    $('araSonuc').textContent = '';
+    currentData = null;
+    endsAt = 0;
+    scrollBoard = null;
+    uygula();
+    urlGuncelle();
+    yukle(board);
+    if (odakla){
+      var t = $('tab-' + oyun);
+      if (t) t.focus();
+    }
+  }
   sekmeKlavye($('oyunSekmeler'), function(t, odak){
-    $('oyunSekmeler').querySelectorAll('[role="tab"]').forEach(function(x){
-      var on = x === t;
-      x.classList.toggle('on', on && x.getAttribute('data-game') === 'chainquake');
-      x.setAttribute('aria-selected', on ? 'true' : 'false');
-    });
-    if (odak) t.focus();
+    var g = t.getAttribute('data-game');
+    if (OYUNLAR[g]) oyunSecId(g, odak);
+    else if (odak) t.focus();
   });
-  $('tab-chainquake').addEventListener('click', function(){
-    var t = $('tab-chainquake');
-    $('oyunSekmeler').querySelectorAll('[role="tab"]').forEach(function(x){
-      var on = x === t;
-      x.classList.toggle('on', on);
-      x.setAttribute('aria-selected', on ? 'true' : 'false');
-    });
+  $('oyunSekmeler').addEventListener('click', function(e){
+    var t = e.target.closest ? e.target.closest('[data-game]') : null;
+    if (!t) return;
+    var g = t.getAttribute('data-game');
+    if (OYUNLAR[g]) oyunSecId(g, false);
   });
 
   $('araForm').addEventListener('submit', function(e){ e.preventDefault(); });

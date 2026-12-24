@@ -245,7 +245,7 @@
 
     <div class="service-block">
       <p class="service-name">Firebase Analytics</p>
-      <p class="service-desc">We use Firebase Analytics (Google Analytics for Firebase) to understand how our games are played so we can improve them. It records in-game events (such as app opens, session length, level starts and completions, and in-app purchase events), together with device model, OS version, app version, language, approximate location (country/region) and a random app instance ID. This data is pseudonymous: it is not linked to your name, email or phone number, and we do not sell it.<br>
+      <p class="service-desc">We use Firebase Analytics (Google Analytics for Firebase) to understand how our games are played so we can improve them. It records in-game events (such as app opens, session length, level starts and completions, in-app purchase events, where in the game a session ended (for example, the menu or a level) and use of the online ranking screens), together with device model, OS version, app version, language, approximate location (country/region) and a random app instance ID. This data is pseudonymous: it is not linked to your name, email or phone number, and we do not sell it.<br>
       <a href="https://firebase.google.com/support/privacy" target="_blank">firebase.google.com/support/privacy →</a></p>
     </div>
 
@@ -279,19 +279,19 @@
   </div>
 
   <div class="block">
-    <h2>Chainquake Online Ranking (optional)</h2>
-    <p>Joining the Chainquake online ranking is optional, and happens only when the player picks a nickname.</p>
-    <p>When you join, the following data is stored on our server at Cloudflare: a random player id, a hash of a secret key, the nickname, hero level, level scores, longest chain, and time stamps.</p>
-    <p>No IP address, device id, e-mail or name is stored for the ranking.</p>
-    <p>The public list shows the nickname, hero level and score in the game and on siberjedi.com.</p>
+    <h2>Online Rankings in Our Games (optional)</h2>
+    <p>This section applies to Chainquake, CoreDrop, Keycap Kingdom, Soul of Hero and Daki In Space. Joining an online ranking is optional and happens only when the player picks a nickname.</p>
+    <p>When you join, the following data is stored on our server at Cloudflare: a random player id (separate for each game), a hash of a secret key, the nickname, the player or hero level, game scores (depending on the game: level scores, run distance, gold earned, drift score, number of taps and merges, number of monsters defeated, highest stage, best combo or longest chain, all-time total) and time stamps.</p>
+    <p>No IP address, device id, e-mail or real name is stored for the ranking.</p>
+    <p>The public list shows the nickname, level and score in the game and on siberjedi.com: anyone can see it, so do not use your real name.</p>
     <p>When you have not joined, the game asks the server for the list and sends only the current score to show the would-be rank.</p>
-    <p>Daily records are kept for about 8 days, weekly records for about 5 weeks, and monthly records for about 3 months. The nickname and the all-time total are kept until the player leaves.</p>
-    <p>"Leave ranking" in the game deletes everything at once. You can also write to us at the contact address on this page, <a href="mailto:ibrahimcolak8816@gmail.com">ibrahimcolak8816@gmail.com</a>.</p>
+    <p>Daily records are kept for about 8 days, weekly records for about 5 weeks, and monthly records for about 3 months. The nickname and the all-time total are kept until you leave.</p>
+    <p>"Leave leaderboard" (in Chainquake: "Leave ranking") inside the game deletes everything for that game at once. You can also write to us at the contact address on this page, <a href="mailto:ibrahimcolak8816@gmail.com">ibrahimcolak8816@gmail.com</a>.</p>
   </div>
 
   <div class="block">
     <h2>Data stored on your device</h2>
-    <p>Game progress, settings, in-game currency balances and a randomly generated player ID are stored locally on your device. This data is not sent to our servers. It is removed when you uninstall the game or use "Reset data" in the game's settings.</p>
+    <p>Game progress, settings, in-game currency balances and a randomly generated player ID are stored locally on your device. This data is not sent to our servers, except the ranking data described above if you join an online ranking. It is removed when you uninstall the game or use "Reset data" in the game's settings.</p>
   </div>
 
   <div class="block">
@@ -337,12 +337,13 @@
   <div class="block" id="delete-data">
     <h2>Your Data and How to Remove It</h2>
     <p>This section applies to <strong>Chainquake</strong> and all other applications published by <strong>SiberJedi</strong>.</p>
-    <p>Our applications store game progress on your own device. We do not operate user accounts and we hold no copy of your progress.</p>
+    <p>Our applications store game progress on your own device. We do not operate user accounts and we hold no copy of your progress. The only exception is the optional online ranking described above.</p>
     <p><strong>How to delete your data:</strong></p>
     <ul>
       <li><strong>Game progress</strong> (levels, scores, currencies, items, settings): open the game, go to <strong>Settings → Reset progress</strong> and confirm. The data is erased from your device immediately. Uninstalling the application also erases it.</li>
       <li><strong>Advertising identifier</strong>: reset or delete it at any time in your device's settings (Settings → Privacy → Ads on most Android devices).</li>
       <li><strong>Analytics and crash data</strong> held by Google Firebase: email us at <a href="mailto:ibrahimcolak8816@gmail.com">ibrahimcolak8816@gmail.com</a> with the subject "Data deletion" and the name of the game. Because we do not know who you are, Firebase data can only be found through your app installation; if the game shows an installation or player ID, please include it. We will ask Firebase to delete the data linked to your app installation within 30 days. Uninstalling the game also stops any further collection and resets the installation identifiers.</li>
+      <li><strong>Online ranking data</strong>: use "Leave leaderboard" in the game (in Chainquake: "Leave ranking") to delete everything for that game at once, or email us at <a href="mailto:ibrahimcolak8816@gmail.com">ibrahimcolak8816@gmail.com</a> with the name of the game and your nickname.</li>
     </ul>
     <p><strong>What is kept, and for how long:</strong></p>
     <ul>
@@ -351,6 +352,7 @@
       <li>Crash reports (Firebase Crashlytics): kept for up to 90 days, then deleted automatically.</li>
       <li>Purchase records: kept by Google Play under Google's own privacy policy; we keep no copy.</li>
       <li>Advertising data: handled by Google AdMob under Google's own privacy policy.</li>
+      <li>Online ranking data: daily records are kept for about 8 days, weekly records for about 5 weeks, and monthly records for about 3 months; the nickname and the all-time total are kept until you leave.</li>
     </ul>
   </div>
 
