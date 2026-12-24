@@ -274,7 +274,8 @@
   function fmt1(n){ var v = Number(n); if (!isFinite(v)) return '–';
     return v.toLocaleString('tr-TR', { maximumFractionDigits:1 }); }
   function norm(s){
-    var t = String(s == null ? '' : s).trim().toLocaleLowerCase('tr-TR');
+    // I/İ/ı/i ayni sayilir; kayitta 'İ' = i + gorunmez nokta (U+0307)
+    var t = String(s == null ? '' : s).trim().replace(/[Iİı]/g, 'i').toLowerCase().replace(/\u0307/g, '');
     t = t.replace(/^@+/, '').replace(/^k:/, '').replace(/^@+/, '');
     return t.trim();
   }
@@ -366,7 +367,10 @@
   }
 
   function bul(q){
-    var n = norm(q), list = (DATA && DATA.players) || [];
+    var n = norm(q), list = (DATA && DATA.players) || [], tam = adGoster(q);
+    for (var j = 0; j < list.length; j++){
+      if (adGoster(list[j].user) === tam) return list[j];
+    }
     for (var i = 0; i < list.length; i++){
       if (norm(list[i].user) === n) return list[i];
     }
