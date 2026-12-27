@@ -86,6 +86,8 @@
     font-family:'Archivo Black',Archivo,sans-serif; font-size:clamp(38px,6.4vw,60px);
     background:linear-gradient(180deg,#ffffff,#9fe9dc); -webkit-background-clip:text; background-clip:text; color:transparent}
   .schedule-clock .clock-c{font-size:.5em; opacity:.65; letter-spacing:0}
+  .yil-rozet{display:inline-block; margin-right:6px; padding:2px 5px; border-radius:5px; font-size:.78em; line-height:1; font-weight:900;
+    color:#3a2300; background:linear-gradient(180deg,#fff3b8,#ffcf5c 48%,#e39a17); box-shadow:0 0 8px rgba(255,207,92,.5)}
   .schedule-cap{font:800 10.5px Archivo,sans-serif; letter-spacing:2px; text-transform:uppercase; color:var(--dim)}
   .schedule-chips{display:flex; flex-wrap:wrap; gap:6px}
   .schedule-chips span{font:700 11px Archivo,sans-serif; color:#cfcdd6; background:rgba(255,255,255,.05);
@@ -444,6 +446,10 @@
     return (v / bolge).toLocaleString('tr-TR', { maximumFractionDigits:1 }) + ek;
   }
   function ad(u){ return String(u || '').replace(/^(@|k:)/, ''); }
+  function yilRozet(u){                               /* sahip 27.12.2026: sezon şampiyonunun kalıcı rozeti */
+    var y = data && data.rozetler && data.rozetler[ad(u).toLowerCase()];
+    return y ? '<span class="yil-rozet" title="20' + esc(y) + ' Sezon Şampiyonu">' + esc(y) + '</span>' : '';
+  }
   function profilUrl(u){ return 'oyuncu.html?ad=' + encodeURIComponent(ad(u)); }
   function odulCiz(){
     var a = (data && data.awards && data.awards[awPeriod]) || {};
@@ -470,7 +476,7 @@
       var top = i < 3;
       return '<li' + (top ? ' class="top top-' + (i + 1) + '"' : '') + '><span class="rk">' +
         (top ? '<span aria-hidden="true">' + ['🥇', '🥈', '🥉'][i] + '</span><span class="rk-sr">' + (i + 1) + '. sıra</span>' : (i + 1)) +
-        '</span><a class="nm oyuncu-link" href="' + esc(profilUrl(r.user)) + '">' + esc(ad(r.user)) +
+        '</span><a class="nm oyuncu-link" href="' + esc(profilUrl(r.user)) + '">' + yilRozet(r.user) + esc(ad(r.user)) +
         '<span class="wn">' + fmt(r.wins) + ' kazanılan tur</span></a><span class="pt">' + fmt(r.points) + '</span></li>';
     }).join('') : '<li class="bos">Bu dönemde henüz puan yok. İlk sen ol: bu akşamki yayında!</li>';
     var t = data.totals || {};
