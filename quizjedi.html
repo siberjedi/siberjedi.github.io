@@ -315,6 +315,7 @@
       </div>
       <h1>Sohbete yaz,<br><span class="g">bilgini kanıtla!</span></h1>
       <p class="sub">Her akşam (Pzt–Çar <b>19:00–23:00</b>, Perş <b>19:00–00:00</b>, Cum–Cmt <b>18:00–00:00</b>, Paz <b>18:00–23:00</b>) YouTube'da canlı bilgi yarışması. Kayıt yok: cevabını sohbete yaz, en hızlı ya da en yakın olan kazanır. Kalabalık oldukça yayın uzar!</p>
+      <p class="sub" id="ara-not" hidden>🎄 <b>28 Aralık – 3 Ocak arasında yayın yok.</b> Yeni sezon <b>4 Ocak Pazartesi 19:00</b>'da başlıyor!</p>
     </div>
 
     <aside class="schedule" aria-label="Yayın programı">
@@ -615,6 +616,15 @@
     kaydirDurum();
   })();
 
+  // sahip 27.12.2026: yilbasi arasi. 27.12 23:00 - 04.01 19:00 (TR) sayac yeni sezona sayar, sonra kendiliginden eski haline doner
+  var ARA_BAS = Date.parse('2026-12-27T23:00:00+03:00'), ARA_SON = Date.parse('2027-01-04T19:00:00+03:00');
+  function araCiz(ara, canli){
+    var n = $('ara-not'); if (n) n.hidden = Date.now() >= ARA_SON;
+    var c = document.querySelector('.schedule-cap'), a = document.querySelector('.afis-not');
+    [c, a].forEach(function(e){ if (e && !e.dataset.eski) e.dataset.eski = e.textContent; });
+    if (c) c.textContent = ara && !canli ? 'YENİ SEZON · 4 OCAK PAZARTESİ 19:00' : c.dataset.eski;
+    if (a) a.textContent = ara ? 'Yayın şu an kapalı · Yeni sezon 4 Ocak Pazartesi 19:00' : a.dataset.eski;
+  }
   var saatFmt = null;
   try {
     saatFmt = new Intl.DateTimeFormat('en-GB', { timeZone:'Europe/Istanbul', hourCycle:'h23',
@@ -625,6 +635,8 @@
     var p = function(n){ return (n < 10 ? '0' : '') + n; };
     try {
       var fark = null, canli = false, lv = data && data.live;
+      var ara = Date.now() >= ARA_BAS && Date.now() < ARA_SON;
+      araCiz(ara, !!(lv && lv.active));
       if (lv && lv.active){
         var bas = Number(lv.updated_ts || data.updated_ts || 0) * 1000;
         var gecen = Math.max(0, (Date.now() - bas) / 1000);
@@ -632,6 +644,15 @@
         fark = Math.max(0, Number(lv.remaining || 0) - gecen * hiz);
         canli = true;
         if (et) et.textContent = fark > 0 ? 'YAYIN BİTİŞİNE KALAN' : 'YAYIN SÜRESİ DOLDU';
+      } else if (ara){
+        if (et) et.textContent = 'YENİ SEZONA KALAN';
+        fark = (ARA_SON - Date.now()) / 1000;
+        if (fark > 86400){
+          var g = Math.floor(fark / 86400), sa = Math.floor(fark % 86400 / 3600);
+          var b = function(t){ return '<span style="font-size:.4em;letter-spacing:1px;margin:0 .5em 0 .2em">' + t + '</span>'; };
+          el.innerHTML = '<span>' + g + '</span>' + b('GÜN') + '<span>' + sa + '</span>' + b('SAAT');
+          return;
+        }
       } else {
         if (et) et.textContent = 'CANLI YAYINA KALAN';
         if (!saatFmt) throw new Error('tz');
